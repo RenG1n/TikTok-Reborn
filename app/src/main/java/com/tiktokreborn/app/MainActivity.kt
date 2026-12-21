@@ -105,9 +105,18 @@ private fun RebornApp() {
                 val reel = demoReels[page]
                 Box(Modifier.fillMaxSize()) {
                     if (page == pagerState.currentPage) {
-                        AndroidView(factory = { ctx ->
-                            PlayerView(ctx).apply { player = this@RebornApp.player; useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM }
-                        }, update = { it.player = player }, modifier = Modifier.fillMaxSize())
+                        val activePlayer = player
+                        AndroidView(
+                            factory = { ctx ->
+                                PlayerView(ctx).apply {
+                                    player = activePlayer
+                                    useController = false
+                                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                                }
+                            },
+                            update = { view -> view.player = activePlayer },
+                            modifier = Modifier.fillMaxSize()
+                        )
                     }
                     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0x33000000), 0.55f to Color.Transparent, 1f to Color(0xCC000000))))
                     Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
