@@ -108,13 +108,13 @@ private fun RebornApp() {
                         val activePlayer = player
                         AndroidView(
                             factory = { ctx ->
-                                PlayerView(ctx).apply {
-                                    player = activePlayer
-                                    useController = false
-                                    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                                PlayerView(ctx).also { view ->
+                                    view.setPlayer(activePlayer)
+                                    view.useController = false
+                                    view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
                                 }
                             },
-                            update = { view -> view.player = activePlayer },
+                            update = { view -> view.setPlayer(activePlayer) },
                             modifier = Modifier.fillMaxSize()
                         )
                     }
